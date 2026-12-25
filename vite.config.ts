@@ -66,7 +66,7 @@ export default defineConfig({
         manualChunks: {
           'vendor-react': ['react', 'react-dom'],
           'vendor-pdf': ['jspdf'],
-          'vendor-pptx': ['pptxgenjs'],
+          'vendor-pptx': ['pptxgenjs-plus'],
           'vendor-state': ['zustand'],
         },
       },

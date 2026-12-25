@@ -1,4 +1,4 @@
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { ContractStatus } from '@/types/asset'
 import { contractStatus } from '@/utils/colors'
 import { dateToFraction } from './axis'

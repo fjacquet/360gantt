@@ -1,4 +1,4 @@
-import type PptxGenJS from 'pptxgenjs'
+import type PptxGenJS from 'pptxgenjs-plus'
 import type { LocationGroup, ParsedAsset } from '@/types/asset'
 import { dateToFraction } from '../axis'
 import { buildPptx } from '../index'
