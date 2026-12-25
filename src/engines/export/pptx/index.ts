@@ -1,4 +1,4 @@
-import PptxGenJS from 'pptxgenjs'
+import PptxGenJS from 'pptxgenjs-plus'
 import type { LocationGroup } from '@/types/asset'
 import { planDeck } from './plan'
 import { addLocationSlide, addOverviewSlide, addTitleSlide } from './slides'

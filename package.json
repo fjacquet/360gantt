@@ -42,7 +42,7 @@
     "jspdf": "^4.2.1",
     "lz-string": "^1.5.0",
     "papaparse": "^5.7.2",
-    "pptxgenjs": "^4.0.1",
+    "pptxgenjs-plus": "^4.4.2",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-error-boundary": "^6.1.7",
@@ -77,7 +77,6 @@
     "workbox-strategies": "^7.4.1"
   },
   "overrides": {
-    "image-size": "^2.0.4",
     "workbox-build": {
       "glob": "^14.0.9"
     }
