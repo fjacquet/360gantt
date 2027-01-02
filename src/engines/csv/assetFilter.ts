@@ -31,9 +31,13 @@ export function toRawAsset(row: Record<string, string>, fieldMap: FieldMap): Raw
  *  - product type is HARDWARE (any language)
  *  - has a parseable contract end date (or end of standard support)
  */
-export function isIncluded(raw: RawAsset): boolean {
+export function isHardware(raw: RawAsset): boolean {
   const typeUpper = raw.productType.toUpperCase()
-  if (!HARDWARE_VALUES.some((v) => v.toUpperCase() === typeUpper)) return false
+  return HARDWARE_VALUES.some((v) => v.toUpperCase() === typeUpper)
+}
+
+export function isIncluded(raw: RawAsset): boolean {
+  if (!isHardware(raw)) return false
 
   const contractEnd =
     parseContractDate(raw.contractEndDate) ?? parseContractDate(raw.endOfStandardSupport)
@@ -46,17 +50,19 @@ export function isIncluded(raw: RawAsset): boolean {
  */
 export function toParsedAsset(raw: RawAsset, today = new Date()): ParsedAsset {
   const endOfSupport = parseContractDate(raw.endOfStandardSupport)
-  const contractEnd =
-    // biome-ignore lint/style/noNonNullAssertion: guaranteed by isIncluded()
-    parseContractDate(raw.contractEndDate) ?? endOfSupport!
+  const contractDate = parseContractDate(raw.contractEndDate)
+  // Without a contract date, end of support only places the bar: it says nothing about coverage
+  // biome-ignore lint/style/noNonNullAssertion: guaranteed by isIncluded()
+  const contractEnd = contractDate ?? endOfSupport!
 
   const installDate = parseInstallBaseAge(raw.installBaseAge, today) ?? contractEnd
 
-  const daysRemaining = Math.floor(
-    (contractEnd.getTime() - today.getTime()) / (1000 * 60 * 60 * 24),
-  )
+  const daysRemaining = contractDate
+    ? Math.floor((contractDate.getTime() - today.getTime()) / (1000 * 60 * 60 * 24))
+    : null
 
-  const barEnd = daysRemaining < 0 ? (endOfSupport ?? contractEnd) : contractEnd
+  const barEnd =
+    daysRemaining !== null && daysRemaining < 0 ? (endOfSupport ?? contractEnd) : contractEnd
 
   return {
     assetId: raw.assetId,

@@ -32,6 +32,7 @@
     "ok": "On contract (2+ years)",
     "warning": "Renew soon (1–2 years)",
     "critical": "Urgent renewal (< 1 year)",
-    "expired": "Expired"
+    "expired": "Expired",
+    "unknown": "Contract unknown"
   }
 }

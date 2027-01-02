@@ -47,7 +47,7 @@ Required columns (any supported language):
 | Location ID | `LOCATION ID` | `ID D'EMPLACEMENT` |
 | Location Name | `LOCATION NAME` | `NOM DE L'EMPLACEMENT` |
 
-Rows where `PRODUCT TYPE = HARDWARE` with a parseable contract end date are shown, **regardless of `SERVICES STATUS`** — assets whose contracts have lapsed appear too (rendered gray, with the bar extended to the end of standard support).
+Rows where `PRODUCT TYPE = HARDWARE` with a parseable contract end date are shown, **regardless of `SERVICES STATUS`** — assets whose contracts have lapsed appear too (rendered gray, with the bar extended to the end of standard support). Without a readable contract end date (`Unavailable`), the asset is placed using the end of standard support and shown as **Contract unknown** (amber). Hardware with neither date is left out, and the count is reported.
 
 ---
 

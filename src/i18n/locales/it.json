@@ -32,6 +32,7 @@
     "ok": "Sotto contratto (2+ anni)",
     "warning": "Rinnovo imminente (1–2 anni)",
     "critical": "Rinnovo urgente (< 1 anno)",
-    "expired": "Scaduto"
+    "expired": "Scaduto",
+    "unknown": "Contratto sconosciuto"
   }
 }

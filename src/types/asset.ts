@@ -23,8 +23,8 @@ export interface ParsedAsset {
   country: string
   installDate: Date
   contractEnd: Date
-  /** Days until contract end (negative = already expired) */
-  daysRemaining: number
+  /** Days until contract end (negative = already expired), null when the export gives no contract date */
+  daysRemaining: number | null
   /** Parsed END OF STANDARD SUPPORT date, or null if absent/unparseable */
   endOfSupport: Date | null
   /** Bar end date: contractEnd while the contract is live, else endOfSupport ?? contractEnd */
@@ -54,4 +54,4 @@ export interface LocationGroup {
   locationEnd: Date
 }
 
-export type ContractStatus = 'ok' | 'warning' | 'critical' | 'expired'
+export type ContractStatus = 'ok' | 'warning' | 'critical' | 'expired' | 'unknown'

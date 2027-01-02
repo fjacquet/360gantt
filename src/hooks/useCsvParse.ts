@@ -9,9 +9,12 @@ export function useCsvParse() {
     setLoading(true)
     try {
       const text = await file.text()
-      const { ganttData, locationGroups, totalAssets, parseErrors } = parseCsvToGantt(text)
+      const { ganttData, locationGroups, totalAssets, skippedAssets, parseErrors } =
+        parseCsvToGantt(text)
       setData(locationGroups, ganttData, totalAssets, file.name)
       toast.success(`Loaded ${totalAssets} assets across ${locationGroups.length} locations`)
+      if (skippedAssets > 0)
+        toast.warning(`${skippedAssets} hardware assets ignored: no readable date`)
       if (parseErrors.length > 0)
         toast.warning(`${parseErrors.length} row(s) had CSV formatting issues`)
     } catch (err) {

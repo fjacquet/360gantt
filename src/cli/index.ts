@@ -32,7 +32,7 @@ export function buildProgram(): Command {
       const preset = ZOOM_PRESETS[zoomIdx]
       if (!preset) throw new Error('Invalid zoom preset.')
       const csv = await readFile(input, 'utf8')
-      const { ganttData, locationGroups, parseErrors } = parseCsvToGantt(csv)
+      const { ganttData, locationGroups, skippedAssets, parseErrors } = parseCsvToGantt(csv)
       const svg = renderGanttSvg(ganttData.tasks, preset.scales, { dark: opts.dark })
       await writeExport(format, {
         svg,
@@ -42,6 +42,10 @@ export function buildProgram(): Command {
         sourceName: basename(input),
       })
       process.stdout.write(`Wrote ${opts.output}\n`)
+      if (skippedAssets > 0)
+        process.stderr.write(
+          `Warning: ${skippedAssets} hardware assets ignored: no readable date\n`,
+        )
       if (parseErrors.length > 0)
         process.stderr.write(`Warning: ${parseErrors.length} CSV parse issue(s)\n`)
     })
