@@ -56,6 +56,7 @@ export function addTitleSlide(
     [totals.assets, S.kpi.assets],
     [totals.underOneYear, S.kpi.underOneYear],
     [totals.expired, S.kpi.expired],
+    [totals.unknown, S.kpi.unknown],
   ] as const
   const gap = 0.15
   const w = (12 - gap * (tiles.length - 1)) / tiles.length
@@ -142,14 +143,16 @@ export function addOverviewSlide(pptx: PptxGenJS, plan: DeckPlan): void {
       const o = { fill: { color: i % 2 ? THEME.lightBg : THEME.white }, align: 'right' as const }
       return [
         cell(r.location, { ...o, align: 'left' }),
-        ...[r.ok, r.warning, r.critical, r.expired, r.total].map((n) => cell(String(n), o)),
+        ...[r.ok, r.warning, r.critical, r.expired, r.unknown, r.total].map((n) =>
+          cell(String(n), o),
+        ),
       ]
     })
     slide.addTable([head, ...body], {
       x: 0.5,
       y: 1.3,
       w: 12.3,
-      colW: [5.3, 1.4, 1.4, 1.4, 1.4, 1.4],
+      colW: [4.5, 1.3, 1.3, 1.3, 1.3, 1.3, 1.3],
       rowH: 0.34,
     })
   }
@@ -241,14 +244,14 @@ export function addLocationSlide(
     })
   }
 
-  const statuses: ContractStatus[] = ['ok', 'warning', 'critical', 'expired']
+  const statuses: ContractStatus[] = ['ok', 'warning', 'critical', 'expired', 'unknown']
   for (const [i, status] of statuses.entries()) {
-    const x = CHART_X + i * 2.0
+    const x = CHART_X + i * 1.7
     rect(slide, x, 6.95, 0.18, 0.18, statusColor(status))
     slide.addText(S.legend[i] ?? status, {
       x: x + 0.26,
       y: 6.9,
-      w: 1.6,
+      w: 1.4,
       h: 0.28,
       fontFace: FONT,
       fontSize: 10,

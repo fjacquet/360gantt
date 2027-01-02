@@ -11,6 +11,7 @@ export const THEME = {
   green: '2E8B57',
   orange: 'E07B00',
   red: 'C0392B',
+  purple: '8E44AD',
   white: 'FFFFFF',
 } as const
 
@@ -23,6 +24,7 @@ const STATUS_HEX: Record<ContractStatus, string> = {
   warning: THEME.orange,
   critical: THEME.red,
   expired: THEME.grey,
+  unknown: THEME.purple,
 }
 
 export function statusColor(status: ContractStatus): string {
