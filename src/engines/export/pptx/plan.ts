@@ -3,8 +3,7 @@ import { contractStatus } from '@/utils/colors'
 import { type Axis, buildAxis } from './axis'
 
 export type RowPlan =
-  | { kind: 'group'; label: string }
-  | { kind: 'asset'; label: string; asset: ParsedAsset }
+  { kind: 'group'; label: string } | { kind: 'asset'; label: string; asset: ParsedAsset }
 
 export interface LocationSlidePlan {
   title: string
@@ -18,11 +17,18 @@ export interface OverviewRow {
   warning: number
   critical: number
   expired: number
+  unknown: number
   total: number
 }
 
 export interface DeckPlan {
-  totals: { locations: number; assets: number; underOneYear: number; expired: number }
+  totals: {
+    locations: number
+    assets: number
+    underOneYear: number
+    expired: number
+    unknown: number
+  }
   overview: OverviewRow[]
   slides: LocationSlidePlan[]
   axis: Axis
@@ -34,7 +40,7 @@ const truncate = (s: string) => (s.length > MAX_LABEL ? `${s.slice(0, MAX_LABEL 
 export function planDeck(groups: LocationGroup[], rowsPerSlide = 14): DeckPlan {
   if (groups.length === 0) throw new Error('Nothing to export')
 
-  const totals = { locations: groups.length, assets: 0, underOneYear: 0, expired: 0 }
+  const totals = { locations: groups.length, assets: 0, underOneYear: 0, expired: 0, unknown: 0 }
   const overview: OverviewRow[] = []
   const slides: LocationSlidePlan[] = []
 
@@ -46,6 +52,7 @@ export function planDeck(groups: LocationGroup[], rowsPerSlide = 14): DeckPlan {
       warning: 0,
       critical: 0,
       expired: 0,
+      unknown: 0,
       total: 0,
     }
     const rows: RowPlan[] = []
@@ -65,6 +72,7 @@ export function planDeck(groups: LocationGroup[], rowsPerSlide = 14): DeckPlan {
     totals.assets += row.total
     totals.underOneYear += row.critical
     totals.expired += row.expired
+    totals.unknown += row.unknown
 
     const subtitle = `${row.total} assets`
     let page: RowPlan[] = []

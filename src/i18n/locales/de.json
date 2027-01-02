@@ -32,6 +32,7 @@
     "ok": "Unter Vertrag (2+ Jahre)",
     "warning": "Bald erneuern (1–2 Jahre)",
     "critical": "Dringende Erneuerung (< 1 Jahr)",
-    "expired": "Abgelaufen"
+    "expired": "Abgelaufen",
+    "unknown": "Vertrag unbekannt"
   }
 }

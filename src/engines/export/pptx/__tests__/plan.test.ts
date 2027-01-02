@@ -47,13 +47,20 @@ describe('planDeck', () => {
       loc('A', 'P', [asset('1', -5), asset('2', 100)], 'Paris', 'FR'),
       loc('B', 'P', [asset('3', 900)]),
     ])
-    expect(plan.totals).toEqual({ locations: 2, assets: 3, underOneYear: 1, expired: 1 })
+    expect(plan.totals).toEqual({
+      locations: 2,
+      assets: 3,
+      underOneYear: 1,
+      expired: 1,
+      unknown: 0,
+    })
     expect(plan.overview[0]).toEqual({
       location: 'A, Paris, FR',
       ok: 0,
       warning: 0,
       critical: 1,
       expired: 1,
+      unknown: 0,
       total: 2,
     })
     expect(plan.overview[1]?.ok).toBe(1)

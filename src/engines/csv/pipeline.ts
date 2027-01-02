@@ -1,7 +1,7 @@
 import Papa from 'papaparse'
 import type { LocationGroup } from '@/types/asset'
 import type { GanttData } from '@/types/gantt'
-import { filterAssets, toRawAsset } from './assetFilter'
+import { filterAssets, isHardware, toRawAsset } from './assetFilter'
 import { groupAssets } from './assetGrouper'
 import { resolveHeaders } from './headerResolver'
 import { toGanttData } from './svarAdapter'
@@ -10,6 +10,8 @@ export interface ParseResult {
   ganttData: GanttData
   locationGroups: LocationGroup[]
   totalAssets: number
+  /** Hardware rows left out because they carry no readable date */
+  skippedAssets: number
   parseErrors: string[]
 }
 
@@ -41,5 +43,6 @@ export function parseCsvToGantt(csvText: string): ParseResult {
   }
   const locationGroups = groupAssets(parsed)
   const ganttData = toGanttData(locationGroups)
-  return { ganttData, locationGroups, totalAssets: parsed.length, parseErrors }
+  const skippedAssets = rawAssets.filter(isHardware).length - parsed.length
+  return { ganttData, locationGroups, totalAssets: parsed.length, skippedAssets, parseErrors }
 }
